@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="知溯企业智能知识助手：通过混合检索、交叉重排与受约束生成，让每条回答都有据可查。"
+    />
+    <title>知溯 · 企业智能知识助手</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar" aria-label="主导航">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" role="img">
+              <path d="M8 5.5h12.5A3.5 3.5 0 0 1 24 9v15.5H10a4 4 0 0 1-4-4v-13a2 2 0 0 1 2-2Z" />
+              <path d="M10 20.5h14M11.5 11h7M11.5 15h5" />
+              <circle cx="22.5" cy="10.5" r="3.2" />
+            </svg>
+          </div>
+          <div>
+            <strong>知溯</strong>
+            <span>企业知识助手</span>
+          </div>
+        </div>
+
+        <button class="new-chat-btn" id="new-chat-btn" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+          开始新对话
+        </button>
+
+        <nav class="side-nav">
+          <button class="nav-item active" data-view="chat" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 5.5h16v11H9l-5 3v-14Z" />
+              <path d="M8 10h8M8 13h5" />
+            </svg>
+            知识问答
+          </button>
+          <button class="nav-item" data-view="library" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 4h5v16H5zM14 4h5v16h-5z" />
+              <path d="M7.5 8h0M16.5 8h0M7.5 12h0M16.5 12h0" />
+            </svg>
+            知识库
+            <span class="nav-counter" id="doc-count">—</span>
+          </button>
+        </nav>
+
+        <section class="side-panel">
+          <div class="side-panel-title">
+            <span>运行概览</span>
+            <span class="pulse-dot" title="服务正常"></span>
+          </div>
+          <div class="mini-stats">
+            <div>
+              <strong id="stat-docs">—</strong>
+              <span>份文档</span>
+            </div>
+            <div>
+              <strong id="stat-chunks">—</strong>
+              <span>个知识片段</span>
+            </div>
+          </div>
+          <div class="engine-row">
+            <span>当前引擎</span>
+            <span class="engine-pill" id="mode-pill">加载中</span>
+          </div>
+        </section>
+
+        <div class="side-tip">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3 4.5 6v5.4c0 4.4 3 7.8 7.5 9.6 4.5-1.8 7.5-5.2 7.5-9.6V6L12 3Z" />
+            <path d="m9 12 2 2 4-5" />
+          </svg>
+          <p><strong>答案可溯源</strong><br />回答仅基于检索到的企业文档，并附原文引用。</p>
+        </div>
+
+        <div class="sidebar-footer">
+          <button class="text-btn" id="api-docs-btn" type="button">API 文档</button>
+          <span>v1.0.0</span>
+        </div>
+      </aside>
+
+      <div class="mobile-scrim" id="mobile-scrim"></div>
+      <main class="main">
+        <header class="topbar">
+          <button class="icon-btn mobile-menu-btn" id="menu-btn" type="button" aria-label="打开菜单">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+          </button>
+          <div class="page-heading">
+            <div class="crumb"><span>工作台</span><i></i><strong id="page-title">知识问答</strong></div>
+          </div>
+          <div class="top-actions">
+            <div class="status-chip" id="status-chip">
+              <span></span>
+              <b>服务正常</b>
+            </div>
+            <a class="icon-btn" href="/api/docs" target="_blank" title="查看 API 文档" aria-label="查看 API 文档">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 5 3 12l5 7M16 5l5 7-5 7M14 4l-4 16" />
+              </svg>
+            </a>
+          </div>
+        </header>
+
+        <section class="view chat-view active" id="chat-view">
+          <div class="chat-scroll" id="chat-scroll">
+            <div class="welcome" id="welcome">
+              <div class="eyebrow"><i></i> TRACEABLE ENTERPRISE ANSWERS</div>
+              <h1>让每一条回答<br /><span>都有据可查。</span></h1>
+              <p>
+                连接分散的制度、手册与技术文档。通过混合检索、交叉重排和受约束生成，
+                为你的每个问题找到可靠的内部答案。
+              </p>
+              <div class="suggestions" aria-label="推荐问题">
+                <button type="button" data-question="出差住宿费可以报销多少？">
+                  <span class="suggestion-icon blue"><svg viewBox="0 0 24 24"><path d="M4 18V8l8-4 8 4v10M8 18v-5h8v5M12 9h0" /></svg></span>
+                  <span><small>差旅制度</small>出差住宿费可以报销多少？</span>
+                  <svg class="arrow" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" /></svg>
+                </button>
+                <button type="button" data-question="P1 重大故障多久必须响应，升级机制是什么？">
+                  <span class="suggestion-icon green"><svg viewBox="0 0 24 24"><path d="M12 8v5l3 2M5.6 6.2A9 9 0 1 0 18.4 6.2M4 5h4M4 5v4" /></svg></span>
+                  <span><small>IT 服务</small>P1 重大故障多久必须响应？</span>
+                  <svg class="arrow" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" /></svg>
+                </button>
+                <button type="button" data-question="向外部人工智能工具输入公司信息有哪些限制？">
+                  <span class="suggestion-icon amber"><svg viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.4c0 4.4 3 7.8 7.5 9.6 4.5-1.8 7.5-5.2 7.5-9.6V6L12 3Z" /><path d="M12 8v5M12 16h0" /></svg></span>
+                  <span><small>信息安全</small>外部 AI 工具可以上传内部资料吗？</span>
+                  <svg class="arrow" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" /></svg>
+                </button>
+              </div>
+              <div class="capabilities">
+                <span><i>01</i> 混合召回</span>
+                <span><i>02</i> 候选重排</span>
+                <span><i>03</i> 引用回溯</span>
+                <span><i>04</i> 多轮记忆</span>
+              </div>
+            </div>
+
+            <div class="messages" id="messages" aria-live="polite"></div>
+          </div>
+
+          <div class="composer-wrap">
+            <form class="composer" id="ask-form">
+              <textarea
+                id="question-input"
+                rows="1"
+                maxlength="2000"
+                placeholder="输入你的问题，例如：年假可以提前几天申请？"
+                aria-label="输入问题"
+              ></textarea>
+              <div class="composer-tools">
+                <button class="library-shortcut" type="button" data-open-library>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M8 8l4-4 4 4M5 14v5h14v-5" /></svg>
+                  添加文档
+                </button>
+                <span>Enter 发送 · Shift + Enter 换行</span>
+                <button class="send-btn" id="send-btn" type="submit" aria-label="发送问题">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 14-7-4 14-3-5-7-2Z" /><path d="m12 14 3-4" /></svg>
+                </button>
+              </div>
+            </form>
+            <p class="composer-note">知溯仅依据已授权知识库作答。涉及重大决策时，请核对原文。</p>
+          </div>
+        </section>
+
+        <section class="view library-view" id="library-view">
+          <div class="library-head">
+            <div>
+              <div class="eyebrow"><i></i> KNOWLEDGE OPERATIONS</div>
+              <h2>企业知识库</h2>
+              <p>统一管理参与检索的文档，上传后自动完成解析、语义切分与索引更新。</p>
+            </div>
+            <button class="primary-btn" id="upload-trigger" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M8 8l4-4 4 4M5 14v5h14v-5" /></svg>
+              上传文档
+            </button>
+          </div>
+
+          <div class="library-metrics">
+            <article><span>文档总数</span><strong id="library-doc-count">—</strong><small>当前参与检索</small></article>
+            <article><span>知识片段</span><strong id="library-chunk-count">—</strong><small>自动语义切分</small></article>
+            <article><span>累计查询</span><strong id="library-query-count">—</strong><small>本次服务运行周期</small></article>
+            <article><span>平均响应</span><strong><i id="library-latency">—</i><em> ms</em></strong><small>当前引擎实测</small></article>
+          </div>
+
+          <div class="drop-zone" id="drop-zone">
+            <input id="file-input" type="file" accept=".md,.markdown,.txt,.pdf,.docx" multiple hidden />
+            <span class="upload-illustration">
+              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 21V8M11 13l5-5 5 5M6 21v4h20v-4" /></svg>
+            </span>
+            <div>
+              <strong>拖拽文件到这里，或 <button type="button" id="browse-btn">选择文件</button></strong>
+              <p>支持 Markdown、TXT、PDF、DOCX · 单文件不超过 20 MB</p>
+            </div>
+          </div>
+
+          <div class="document-panel">
+            <div class="document-panel-head">
+              <div>
+                <h3>已入库文档</h3>
+                <span id="document-caption">正在读取知识库…</span>
+              </div>
+              <label class="search-field">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6" /><path d="m16 16 4 4" /></svg>
+                <input id="document-search" type="search" placeholder="筛选文档" />
+              </label>
+            </div>
+            <div class="document-table-wrap">
+              <table class="document-table">
+                <thead>
+                  <tr><th>文档</th><th>来源</th><th>片段</th><th>更新时间</th><th></th></tr>
+                </thead>
+                <tbody id="document-list"></tbody>
+              </table>
+              <div class="empty-table" id="empty-library" hidden>没有找到匹配的文档</div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <dialog class="source-dialog" id="source-dialog">
+      <div class="dialog-head">
+        <div>
+          <span class="dialog-kicker">原文凭证</span>
+          <h3 id="source-title">文档标题</h3>
+          <p id="source-meta"></p>
+        </div>
+        <button class="icon-btn" type="button" data-close-dialog aria-label="关闭">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+        </button>
+      </div>
+      <div class="dialog-body source-body" id="source-body">
+        <div class="source-loading">正在读取原文…</div>
+      </div>
+      <div class="dialog-foot">
+        <span>引用片段已高亮，全文内容以原始文档为准</span>
+        <a class="secondary-btn" id="download-link" href="#" target="_blank">打开文档全文</a>
+      </div>
+    </dialog>
+
+    <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>
+

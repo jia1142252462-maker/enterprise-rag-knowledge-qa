@@ -1,0 +1,63 @@
+[
+  {
+    "id": 1,
+    "question": "一线城市出差住宿费每晚最多报销多少？",
+    "expected_filename": "01-员工差旅与费用报销制度.md"
+  },
+  {
+    "id": 2,
+    "question": "出差返程后多久内要提交报销？",
+    "expected_filename": "01-员工差旅与费用报销制度.md"
+  },
+  {
+    "id": 3,
+    "question": "向外部人工智能工具输入客户数据有什么限制？",
+    "expected_filename": "02-信息安全管理规范.md"
+  },
+  {
+    "id": 4,
+    "question": "发现疑似数据泄露后应在多久内报告？",
+    "expected_filename": "02-信息安全管理规范.md"
+  },
+  {
+    "id": 5,
+    "question": "智问平台默认保留多少轮对话记忆？",
+    "expected_filename": "03-智问平台产品手册.md"
+  },
+  {
+    "id": 6,
+    "question": "每月最多可以申请几天远程办公？",
+    "expected_filename": "04-考勤请假与远程办公制度.md"
+  },
+  {
+    "id": 7,
+    "question": "连续病假两天需要提供什么材料？",
+    "expected_filename": "04-考勤请假与远程办公制度.md"
+  },
+  {
+    "id": 8,
+    "question": "超过五万元的采购应采用什么方式？",
+    "expected_filename": "05-采购与供应商管理办法.md"
+  },
+  {
+    "id": 9,
+    "question": "批量导出超过一千条客户记录需要谁审批？",
+    "expected_filename": "06-客户数据合规指南.md"
+  },
+  {
+    "id": 10,
+    "question": "P1 重大故障的目标响应时间是多久？",
+    "expected_filename": "07-IT服务级别协议.md"
+  },
+  {
+    "id": 11,
+    "question": "P2 事件多久内要向相关负责人升级？",
+    "expected_filename": "07-IT服务级别协议.md"
+  },
+  {
+    "id": 12,
+    "question": "新员工应在入职后多久完成信息安全培训？",
+    "expected_filename": "08-新员工入职手册.md"
+  }
+]
+

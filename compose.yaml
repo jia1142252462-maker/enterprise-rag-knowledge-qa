@@ -1,0 +1,29 @@
+services:
+  zhisu:
+    build:
+      context: .
+      args:
+        REQUIREMENTS_FILE: ${REQUIREMENTS_FILE:-requirements.txt}
+    ports:
+      - "8000:8000"
+    environment:
+      APP_MODE: ${APP_MODE:-demo}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      OLLAMA_LLM_MODEL: ${OLLAMA_LLM_MODEL:-qwen2.5:7b}
+      OLLAMA_EMBED_MODEL: ${OLLAMA_EMBED_MODEL:-bge-m3}
+      APP_DATA_DIR: /app/data/runtime
+      APP_KNOWLEDGE_DIR: /app/knowledge_base
+      RERANKER_BACKEND: ${RERANKER_BACKEND:-heuristic}
+      CROSS_ENCODER_MODEL: ${CROSS_ENCODER_MODEL:-BAAI/bge-reranker-v2-m3}
+      RETRIEVAL_TOP_K: ${RETRIEVAL_TOP_K:-20}
+      RERANK_TOP_K: ${RERANK_TOP_K:-3}
+      MEMORY_TURNS: ${MEMORY_TURNS:-6}
+    volumes:
+      - zhisu-data:/app/data/runtime
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+
+volumes:
+  zhisu-data:
+
